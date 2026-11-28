@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  color-scheme: dark;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: #050811;
+  color: #f1f5f9;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* 3D Cyber Space & Grid */
+.cyber-grid {
+  background-image: 
+    linear-gradient(to right, rgba(239, 68, 68, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(239, 68, 68, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Frosted Cyber Glassmorphism */
+.glass-panel {
+  background: rgba(13, 20, 36, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-glow {
+  background: rgba(13, 20, 36, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  box-shadow: 0 0 35px -5px rgba(220, 38, 38, 0.12);
+}
+
+.glass-card {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(239, 68, 68, 0.4);
+  box-shadow: 0 20px 45px -10px rgba(220, 38, 38, 0.18);
+}
+
+/* Hide scrollbar for clean mobile horizontal swipe */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 3D Cyber Floating Keyframes */
+@keyframes cyberFloat1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(25px, -35px, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(-18px, -60px, 0) rotate(-3deg);
+  }
+  75% {
+    transform: translate3d(-28px, -25px, 0) rotate(3deg);
+  }
+}
+
+@keyframes cyberFloat2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(-30px, 35px, 0) rotate(-5deg);
+  }
+  66% {
+    transform: translate3d(28px, 15px, 0) rotate(4deg);
+  }
+}
+
+@keyframes cyberFloat3 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  30% {
+    transform: translate3d(30px, -40px, 0) rotate(6deg);
+  }
+  70% {
+    transform: translate3d(-24px, 25px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes cyberFloat4 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-20px, -30px, 0) scale(1.05) rotate(3deg);
+  }
+}
+
+@keyframes skullEyePulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.animate-cyber-float-1 {
+  animation: cyberFloat1 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cyber-float-2 {
+  animation: cyberFloat2 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cyber-float-3 {
+  animation: cyberFloat3 19s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cyber-float-4 {
+  animation: cyberFloat4 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-skull-eyes {
+  animation: skullEyePulse 3s ease-in-out infinite;
+  transform-origin: center;
+}
